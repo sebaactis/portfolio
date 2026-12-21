@@ -1,0 +1,290 @@
+{
+  "profile": {
+    "name": "Sebastian Actis",
+    "handle": "SEBASTIAN ACTIS // ARCHITECT",
+    "role": "Full-Stack Developer · Cloud AWS, DevOps & AI Agents",
+    "location": "Buenos Aires, Argentina",
+    "availability": "Disponible para Arquitectura / Senior Full-Stack & Proyectos Freelance",
+    "headlinePrefix": "Construyo sistemas",
+    "headlineAccent": "confiables",
+    "headlineSuffix": "de punta a punta.",
+    "heroSummary": {
+      "recruiter": "Desarrollador Full-Stack con foco en Cloud (AWS), DevOps y automatización con IA. Experiencia en sistemas críticos de procesamiento de pagos, infraestructura como código y operaciones productivas.",
+      "freelance": "Diseño y construyo aplicaciones web/mobile completas, infraestructura en AWS y agentes de IA para automatizar procesos operativos de principio a fin."
+    },
+    "bioParagraphs": [
+      "Desarrollador de software full stack con foco en cloud, DevOps y automatización con inteligencia artificial. Trabajo sobre sistemas críticos de procesamiento de pagos, donde combino desarrollo de aplicaciones de punta a punta (frontend y backend), infraestructura en AWS, CI/CD y soporte de operaciones productivas.",
+      "En mi día a día construyo servicios y automatizaciones con Python y AWS Lambda, integro APIs y eventos con Amazon EventBridge, despliego infraestructura con CloudFormation, desarrollo pipelines en GitLab, armo backends for frontend y componentes de frontend, y creo agentes de IA para automatizar procesos.",
+      "Trabajo principalmente con Python y AWS; también tengo experiencia con TypeScript/JavaScript, Go, Kotlin, C# y Java. Mi norte es crecer hacia la arquitectura de software, usando la IA para construir sistemas confiables."
+    ],
+    "primaryStack": ["Python", "AWS Lambda", "Amazon EventBridge", "CloudFormation", "GitLab CI/CD", "AI Agents"],
+    "secondaryStack": ["TypeScript / JS", "React / Next.js", "React Native / Expo", "Go", "PostgreSQL", "Kotlin / C# / Java"],
+    "kpis": [
+      { "value": "AWS + Python", "label": "Core diario en producción" },
+      { "value": "End-to-End", "label": "Frontend, BFF, Cloud & CI/CD" },
+      { "value": "6 Lenguajes", "label": "Python, TS, Go, Kotlin, C#, Java" }
+    ],
+    "pillars": [
+      {
+        "code": "01 / CLOUD & DEVOPS",
+        "title": "Arquitectura Event-Driven en AWS",
+        "description": "Servicios serverless con Python y AWS Lambda desacoplados vía Amazon EventBridge, desplegados de forma reproducible con CloudFormation y pipelines en GitLab.",
+        "tools": ["AWS Lambda", "EventBridge", "CloudFormation", "GitLab CI/CD"]
+      },
+      {
+        "code": "02 / SISTEMAS CRÍTICOS",
+        "title": "Pagos, BFF & Operaciones",
+        "description": "Desarrollo punta a punta sobre flujos críticos de procesamiento de pagos: desde componentes de frontend y Backends for Frontend hasta soporte productivo y observabilidad.",
+        "tools": ["BFF Pattern", "Go / Python", "Prometheus", "Operación 24/7"]
+      },
+      {
+        "code": "03 / IA & AUTOMATIZACIÓN",
+        "title": "Agentes de IA & Tooling",
+        "description": "Creación de agentes y herramientas internas para automatizar procesos repetitivos, reducir errores operativos y acelerar ciclos de ingeniería.",
+        "tools": ["AI Agents", "Python Tooling", "JSON Schemas", "Automation"]
+      }
+    ],
+    "links": {
+      "linkedin": "https://www.linkedin.com/in/sebastianactis/",
+      "github": "https://github.com/sebaactis"
+    }
+  },
+  "projects": [
+    {
+      "id": "powermix-universe",
+      "domain": "ECOSISTEMA FULL-STACK + GO",
+      "domainColor": "cobalt",
+      "name": "Universo Powermix",
+      "badge": "4 REPOS INTEGRADOS",
+      "metric": "Mobile + Web + 2 Backends Go",
+      "summary": {
+        "recruiter": "Ecosistema completo en producción compuesto por app móvil en React Native/Expo, estación web en Next.js 15, API backend en Go y dispatcher de hardware/QR en Go con métricas Prometheus.",
+        "freelance": "Plataforma integral para operar puntos de venta/estaciones: los usuarios operan desde la app móvil, los administradores gestionan desde la web y el dispatcher en Go coordina eventos QR en tiempo real."
+      },
+      "impact": "Arquitectura distribuida real: 4 repositorios coordinados (TypeScript + Go + PostgreSQL) con rate limiting, JWT y observabilidad Prometheus.",
+      "stack": ["React Native / Expo", "Next.js 15", "Go (Chi + sqlx)", "PostgreSQL", "Prometheus", "Docker"],
+      "steps": [
+        {
+          "title": "Mobile App",
+          "subtitle": "powermix-mobile-front",
+          "detail": "App en React Native + Expo Router con Google Sign-In, almacenamiento cifrado (Encrypted Storage / Secure Store) y animaciones nativas con Reanimated."
+        },
+        {
+          "title": "Web Station",
+          "subtitle": "power-mix-station",
+          "detail": "Panel web en Next.js 15, React 18, NextUI, Framer Motion y Google Maps API para operar y visualizar estaciones."
+        },
+        {
+          "title": "Mobile API",
+          "subtitle": "powermix-back-mobile",
+          "detail": "Backend en Go 1.25 con router Chi v5, GORM + pgx sobre PostgreSQL, autenticación JWT, cron jobs y envío transaccional con Resend."
+        },
+        {
+          "title": "QR Dispatcher",
+          "subtitle": "powermix-dispatcher / pvs",
+          "detail": "Servicio de alta concurrencia en Go con sqlx, control de tasa (x/time), sincronización segura (x/sync) y métricas expuestas para Prometheus."
+        }
+      ],
+      "links": [
+        {
+          "skill": "Expo + Google Maps",
+          "why": "Unifica la experiencia móvil del usuario final con el panel web de estaciones usando TypeScript compartido y autenticación consistente."
+        },
+        {
+          "skill": "JWT + Go Chi v5",
+          "why": "Elegí Go con Chi para el backend por su bajo consumo de memoria, tipado fuerte y middlewares limpios para validar tokens y payloads."
+        },
+        {
+          "skill": "Rate Limit + Prometheus",
+          "why": "El dispatcher de QR requiere control de concurrencia estricto y observabilidad en tiempo real para detectar cuellos de botella en producción."
+        }
+      ],
+      "trace": [
+        "[0.1s] Mobile App (Expo) -> Login OAuth + JWT emitido",
+        "[0.3s] powermix-back-mobile (Go/Chi) -> Sesión validada en pgx/Postgres",
+        "[0.6s] power-mix-station (Next.js 15) -> Mapa y estado actualizados",
+        "[0.9s] vps-powermix -> Evento QR despachado + métrica Prometheus ✓"
+      ],
+      "repos": [
+        { "label": "powermix-mobile-front", "url": "https://github.com/sebaactis/powermix-mobile-front" },
+        { "label": "power-mix-station", "url": "https://github.com/sebaactis/power-mix-station" },
+        { "label": "powermix-back-mobile", "url": "https://github.com/sebaactis/powermix-back-mobile" },
+        { "label": "powermix-dispatcher", "url": "https://github.com/sebaactis/powermix-dispatcher" }
+      ]
+    },
+    {
+      "id": "cloud-ai-blueprint",
+      "domain": "CLOUD AWS + AGENTES IA",
+      "domainColor": "vermilion",
+      "name": "Event-Driven AI Ops",
+      "badge": "BLUEPRINT CONFIDENCIAL",
+      "metric": "AWS · Python · EventBridge",
+      "confidentialNote": "Caso arquitectónico basado en mi experiencia diaria sobre sistemas críticos de pagos. Se omite código y datos sensibles por confidencialidad.",
+      "summary": {
+        "recruiter": "Patrón de arquitectura productiva sobre sistemas críticos de pagos: eventos desacoplados en Amazon EventBridge procesados por Lambdas en Python y agentes de IA para automatizar operaciones.",
+        "freelance": "Cómo diseño automatizaciones empresariales confiables en AWS: eventos en tiempo real, lógica serverless en Python y agentes de IA con despliegue automatizado."
+      },
+      "impact": "Automatización de procesos operativos complejos con infraestructura reproducible (CloudFormation) y entrega continua en GitLab CI/CD.",
+      "stack": ["Python", "AWS Lambda", "Amazon EventBridge", "CloudFormation", "GitLab CI/CD", "AI Agents", "BFF"],
+      "steps": [
+        {
+          "title": "Event Bus",
+          "subtitle": "Amazon EventBridge",
+          "detail": "Captura y enruta eventos de negocio y operaciones críticas de pagos sin acoplar servicios emisores con consumidores."
+        },
+        {
+          "title": "Serverless Core",
+          "subtitle": "AWS Lambda (Python)",
+          "detail": "Funciones en Python que validan contratos de eventos, enriquecen contexto desde APIs internas y ejecutan reglas de negocio."
+        },
+        {
+          "title": "AI Agent Layer",
+          "subtitle": "Tooling & Automatización",
+          "detail": "Agente de IA equipado con herramientas acotadas para diagnosticar, clasificar o ejecutar acciones repetitivas de soporte operativo."
+        },
+        {
+          "title": "BFF & CI/CD",
+          "subtitle": "CloudFormation + GitLab",
+          "detail": "Exposición controlada hacia frontend vía Backend for Frontend y despliegue automatizado mediante templates CloudFormation en GitLab."
+        }
+      ],
+      "links": [
+        {
+          "skill": "EventBridge Rules",
+          "why": "Permite desacoplar sistemas críticos de pagos: si una automatización o agente cambia, el flujo principal nunca se bloquea."
+        },
+        {
+          "skill": "Python + Tool-Calling",
+          "why": "Python facilita integrar SDKs de AWS (boto3) con orquestación de agentes de IA bajo validaciones estrictas de entrada/salida."
+        },
+        {
+          "skill": "CloudFormation + GitLab",
+          "why": "Toda la infraestructura vive versionada como código (IaC), garantizando entornos consistentes y rollbacks seguros."
+        }
+      ],
+      "trace": [
+        "[0.1s] EventBridge -> Evento operativo recibido en bus",
+        "[0.3s] AWS Lambda (Python) -> Contexto enriquecido desde APIs",
+        "[0.8s] AI Agent -> Análisis ejecutado con herramientas validadas",
+        "[1.1s] Resultado expuesto en BFF + log auditado en CloudWatch ✓"
+      ],
+      "repos": []
+    },
+    {
+      "id": "nico-actis-coaching",
+      "domain": "FRONTEND + PRODUCTO",
+      "domainColor": "acid",
+      "name": "Nico Actis Coaching",
+      "badge": "PRODUCCIÓN ACTUAL",
+      "metric": "React 18 · TS · Motion",
+      "summary": {
+        "recruiter": "Aplicación web de producto desarrollada con React 18, TypeScript, Tailwind CSS y Framer Motion, priorizando performance de carga, jerarquía visual y micro-interacciones fluidas.",
+        "freelance": "Sitio web de marca personal y captación diseñado para convertir visitantes en clientes con una experiencia visual cuidada y rápida."
+      },
+      "impact": "Bundle liviano con Vite 6, componentes tipados reutilizables y coreografía de animaciones enfocada en conversión.",
+      "stack": ["React 18", "TypeScript", "Vite 6", "Tailwind CSS", "Framer Motion", "Lucide"],
+      "steps": [
+        {
+          "title": "Design System",
+          "subtitle": "Tailwind + Tokens",
+          "detail": "Definición de paleta, tipografía y espaciados consistentes usando tailwind-merge y clsx para variantes limpias."
+        },
+        {
+          "title": "UI & Copy",
+          "subtitle": "Secciones de Conversión",
+          "detail": "Estructura orientada a claridad del servicio, propuesta de valor y llamados a la acción directos."
+        },
+        {
+          "title": "Motion Layer",
+          "subtitle": "Framer Motion 12",
+          "detail": "Transiciones y revelados progresivos suaves que guían la lectura sin penalizar la fluidez en dispositivos móviles."
+        },
+        {
+          "title": "Vite Build",
+          "subtitle": "Deploy Estático",
+          "detail": "Compilación estricta con TypeScript 5.7 y empaquetado optimizado con Vite."
+        }
+      ],
+      "links": [
+        {
+          "skill": "TypeScript + clsx",
+          "why": "Mantiene el catálogo de componentes predecible y libre de errores de estilos o props al iterar diseño."
+        },
+        {
+          "skill": "Framer Motion",
+          "why": "Aporta ritmo visual y micro-interacciones declarativas sin recurrir a librerías pesadas de animación."
+        },
+        {
+          "skill": "Vite 6",
+          "why": "Aranque instantáneo en desarrollo y bundle mínimo en producción para máxima puntuación de velocidad."
+        }
+      ],
+      "trace": [
+        "[0.1s] Vite 6 -> Bundle estático servido desde edge",
+        "[0.2s] React 18 -> Hidratación rápida sin layout shift",
+        "[0.4s] Framer Motion -> Transiciones GPU-accelerated activas",
+        "[0.6s] CTA de contacto listo para conversión ✓"
+      ],
+      "repos": [
+        { "label": "nico-actis-coaching", "url": "https://github.com/sebaactis/nico-actis-coaching" }
+      ]
+    },
+    {
+      "id": "ai-engineer-tracker",
+      "domain": "IA TOOLING + PYTHON",
+      "domainColor": "vermilion",
+      "name": "AI Engineer Tracker",
+      "badge": "HERRAMIENTA LOCAL",
+      "metric": "FastAPI · JSON · Node Tests",
+      "summary": {
+        "recruiter": "Herramienta local de seguimiento técnico con backend en Python/FastAPI, persistencia declarativa en roadmap.json, backup automático y tests unitarios en Node.",
+        "freelance": "Ejemplo de cómo construyo herramientas internas a medida para equipos: tablero interactivo, bitácora y sincronización en vivo con archivos locales."
+      },
+      "impact": "Diseñado para coexistir con agentes de IA (Claude/Pi): detecta ediciones externas en roadmap.json y recarga el estado sin pisar cambios.",
+      "stack": ["Python", "FastAPI", "Uvicorn", "JSON Store", "Node Test Runner", "Markdown"],
+      "steps": [
+        {
+          "title": "JSON Store",
+          "subtitle": "roadmap.json + .bak",
+          "detail": "Fuente única de verdad legible por humanos y agentes de IA, con respaldo automático ante cada escritura."
+        },
+        {
+          "title": "FastAPI Server",
+          "subtitle": "API Local (Python)",
+          "detail": "Sirve el tablero, valida actualizaciones de tarjetas/bitácora y expone endpoints rápidos sobre Uvicorn."
+        },
+        {
+          "title": "Live Sync",
+          "subtitle": "Detección de cambios",
+          "detail": "Si un agente actualiza apuntes o takeaways en el JSON, la interfaz detecta la modificación y recarga sin sobrescribir."
+        },
+        {
+          "title": "Board + Bitácora",
+          "subtitle": "UI + Node Tests",
+          "detail": "Tablero arrastrable por fases, búsqueda de conocimiento y suite de tests de helpers con node --test."
+        }
+      ],
+      "links": [
+        {
+          "skill": "Declarative JSON",
+          "why": "Elegí JSON plano en lugar de una base pesada para que tanto la UI como cualquier agente de IA puedan leer y editar el estado directamente."
+        },
+        {
+          "skill": "FastAPI + Uvicorn",
+          "why": "Permite levantar una herramienta local robusta en segundos con validación automática y código mínimo."
+        },
+        {
+          "skill": "Node --test",
+          "why": "Tests rápidos sin dependencias externas para asegurar la integridad de los helpers de transformación."
+        }
+      ],
+      "trace": [
+        "[0.1s] Uvicorn -> Servidor FastAPI activo en :8765",
+        "[0.3s] Agente IA -> Agrega takeaways en roadmap.json",
+        "[0.5s] Watcher -> Cambio externo detectado sin conflicto",
+        "[0.7s] Tablero + Bitácora sincronizados en vivo ✓"
+      ],
+      "repos": []
+    }
+  ]
+}
