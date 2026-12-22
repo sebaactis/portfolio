@@ -53,6 +53,12 @@ export interface RepoLink {
   url: string;
 }
 
+export interface TerminalStage {
+  stepIndex: number;
+  command: string;
+  logs: string[];
+}
+
 export interface PortfolioProject {
   id: string;
   domain: string;
@@ -70,6 +76,7 @@ export interface PortfolioProject {
   steps: PipelineStep[];
   links: SkillLink[];
   trace: string[];
+  terminalStages: TerminalStage[];
   repos: RepoLink[];
 }
 

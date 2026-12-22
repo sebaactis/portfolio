@@ -105,6 +105,44 @@
         "[0.6s] power-mix-station (Next.js 15) -> Mapa y estado actualizados",
         "[0.9s] vps-powermix -> Evento QR despachado + métrica Prometheus ✓"
       ],
+      "terminalStages": [
+        {
+          "stepIndex": 0,
+          "command": "1) Preparando la App Móvil (Powermix Mobile)...",
+          "logs": [
+            "→ Configurando inicio de sesión seguro con Google",
+            "→ Protegiendo tokens y sesión dentro del teléfono",
+            "✓ App móvil conectada y lista para usuarios finales"
+          ]
+        },
+        {
+          "stepIndex": 1,
+          "command": "2) Construyendo la Estación Web de gestión...",
+          "logs": [
+            "→ Integrando mapa interactivo con ubicación de estaciones",
+            "→ Diseñando vista en tiempo real para administradores",
+            "✓ Panel web sincronizado con la operación"
+          ]
+        },
+        {
+          "stepIndex": 2,
+          "command": "3) Levantando el servidor central en Go...",
+          "logs": [
+            "→ Validando permisos y seguridad de cada petición",
+            "→ Conectando base de datos PostgreSQL y envío de emails",
+            "✓ API estable respondiendo en pocos milisegundos"
+          ]
+        },
+        {
+          "stepIndex": 3,
+          "command": "4) Activando el Dispatcher de eventos QR...",
+          "logs": [
+            "→ Controlando picos de tráfico para evitar saturación",
+            "→ Registrando métricas de salud del sistema en tiempo real",
+            "✓ Ecosistema Powermix operando de punta a punta"
+          ]
+        }
+      ],
       "repos": [
         { "label": "powermix-mobile-front", "url": "https://github.com/sebaactis/powermix-mobile-front" },
         { "label": "power-mix-station", "url": "https://github.com/sebaactis/power-mix-station" },
@@ -168,6 +206,44 @@
         "[0.8s] AI Agent -> Análisis ejecutado con herramientas validadas",
         "[1.1s] Resultado expuesto en BFF + log auditado en CloudWatch ✓"
       ],
+      "terminalStages": [
+        {
+          "stepIndex": 0,
+          "command": "1) Capturando evento del sistema de pagos...",
+          "logs": [
+            "→ El bus de eventos en AWS recibe la notificación en tiempo real",
+            "→ Se procesa en paralelo sin frenar ni afectar los pagos reales",
+            "✓ Evento enrutado de forma segura"
+          ]
+        },
+        {
+          "stepIndex": 1,
+          "command": "2) Ejecutando servicio serverless en Python...",
+          "logs": [
+            "→ Validando datos del evento y consultando APIs internas",
+            "→ Preparando el contexto limpio para análisis automático",
+            "✓ Contexto operativo listo"
+          ]
+        },
+        {
+          "stepIndex": 2,
+          "command": "3) Activando Agente de IA para automatizar soporte...",
+          "logs": [
+            "→ El agente analiza la situación usando herramientas autorizadas",
+            "→ Detecta la causa raíz y propone la acción recomendada",
+            "✓ Tarea repetitiva resuelta con trazabilidad completa"
+          ]
+        },
+        {
+          "stepIndex": 3,
+          "command": "4) Publicando resultado y desplegando infraestructura...",
+          "logs": [
+            "→ Mostrando estado claro en el panel del equipo (BFF + Frontend)",
+            "→ Despliegue automatizado y reproducible en AWS vía GitLab",
+            "✓ Sistema actualizado sin intervención manual"
+          ]
+        }
+      ],
       "repos": []
     },
     {
@@ -216,7 +292,7 @@
         },
         {
           "skill": "Vite 6",
-          "why": "Aranque instantáneo en desarrollo y bundle mínimo en producción para máxima puntuación de velocidad."
+          "why": "Arranque instantáneo en desarrollo y bundle mínimo en producción para máxima puntuación de velocidad."
         }
       ],
       "trace": [
@@ -224,6 +300,44 @@
         "[0.2s] React 18 -> Hidratación rápida sin layout shift",
         "[0.4s] Framer Motion -> Transiciones GPU-accelerated activas",
         "[0.6s] CTA de contacto listo para conversión ✓"
+      ],
+      "terminalStages": [
+        {
+          "stepIndex": 0,
+          "command": "1) Diseñando la identidad visual y estructura...",
+          "logs": [
+            "→ Definiendo colores, tipografías y espaciados consistentes",
+            "→ Creando componentes reutilizables para mantener orden",
+            "✓ Base visual lista y adaptable a móviles"
+          ]
+        },
+        {
+          "stepIndex": 1,
+          "command": "2) Programando la interfaz y secciones clave...",
+          "logs": [
+            "→ Estructurando propuesta de valor, servicios y testimonios",
+            "→ Priorizando lectura clara y llamados a la acción directos",
+            "✓ Experiencia orientada a convertir visitas en consultas"
+          ]
+        },
+        {
+          "stepIndex": 2,
+          "command": "3) Sumando animaciones fluidas...",
+          "logs": [
+            "→ Aplicando transiciones suaves al hacer scroll",
+            "→ Cuidando que el sitio siga siendo rápido en cualquier celular",
+            "✓ Interacciones fluidas sin sacrificar velocidad"
+          ]
+        },
+        {
+          "stepIndex": 3,
+          "command": "4) Preparando la versión final para publicar...",
+          "logs": [
+            "→ Verificando cero errores de código antes de salir a vivo",
+            "→ Optimizando archivos para carga instantánea",
+            "✓ Sitio listo para publicar en producción"
+          ]
+        }
       ],
       "repos": [
         { "label": "nico-actis-coaching", "url": "https://github.com/sebaactis/nico-actis-coaching" }
@@ -283,6 +397,44 @@
         "[0.3s] Agente IA -> Agrega takeaways en roadmap.json",
         "[0.5s] Watcher -> Cambio externo detectado sin conflicto",
         "[0.7s] Tablero + Bitácora sincronizados en vivo ✓"
+      ],
+      "terminalStages": [
+        {
+          "stepIndex": 0,
+          "command": "1) Cargando base de conocimiento en JSON...",
+          "logs": [
+            "→ Leyendo tarjetas, bitácora y aprendizajes desde un único archivo",
+            "→ Creando copia de respaldo automática para evitar pérdidas",
+            "✓ Datos listos y fáciles de editar"
+          ]
+        },
+        {
+          "stepIndex": 1,
+          "command": "2) Iniciando el servidor local en Python...",
+          "logs": [
+            "→ Levantando API rápida para consultar y guardar avances",
+            "→ Habilitando búsqueda instantánea por temas y fases",
+            "✓ Aplicación local lista en el navegador"
+          ]
+        },
+        {
+          "stepIndex": 2,
+          "command": "3) Sincronizando cambios con un Agente de IA...",
+          "logs": [
+            "→ Un agente externo agrega apuntes nuevos al archivo",
+            "→ La interfaz detecta el cambio y se actualiza sola sin pisar datos",
+            "✓ Trabajo colaborativo humano + IA funcionando"
+          ]
+        },
+        {
+          "stepIndex": 3,
+          "command": "4) Verificando calidad con pruebas automáticas...",
+          "logs": [
+            "→ Ejecutando tests automáticos sobre la lógica principal",
+            "→ Confirmando tablero, bitácora y búsqueda sin errores",
+            "✓ Herramienta validada y lista para uso diario"
+          ]
+        }
       ],
       "repos": []
     }

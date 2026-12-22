@@ -1,241 +1,209 @@
-import { useEffect, useRef, useState } from 'react';
-import { ArrowDownRight, ExternalLink } from 'lucide-react';
+import { useState } from 'react';
+import { ArrowRight, ExternalLink } from 'lucide-react';
 import portfolioDataRaw from './data/portfolio.json';
-import type { AudienceMode, PortfolioData } from './types/portfolio';
-import { PipelineCanvas } from './components/PipelineCanvas';
-import { InspectorPanel } from './components/InspectorPanel';
-import { AboutSection } from './components/AboutSection';
+import type { AudienceMode, PortfolioData, PortfolioProject } from './types/portfolio';
+import { ProjectDetailModal } from './components/ProjectDetailModal';
 
 const data = portfolioDataRaw as PortfolioData;
 
 export function App() {
   const { profile, projects } = data;
-
   const [audience, setAudience] = useState<AudienceMode>('recruiter');
-  const [projectIndex, setProjectIndex] = useState(0);
-  const [selectedStepIndex, setSelectedStepIndex] = useState<number | null>(null);
-  const [selectedLinkIndex, setSelectedLinkIndex] = useState<number | null>(null);
-  const [runningStepIndex, setRunningStepIndex] = useState<number | null>(null);
-  const [traceLines, setTraceLines] = useState<string[]>([]);
-
-  const simTimerRef = useRef<number | null>(null);
-  const activeProject = projects[projectIndex];
-
-  const stopSimulation = () => {
-    if (simTimerRef.current !== null) {
-      window.clearInterval(simTimerRef.current);
-      simTimerRef.current = null;
-    }
-    setRunningStepIndex(null);
-  };
-
-  useEffect(() => {
-    return () => stopSimulation();
-  }, []);
-
-  const handleSelectProject = (index: number) => {
-    stopSimulation();
-    setProjectIndex(index);
-    setSelectedStepIndex(null);
-    setSelectedLinkIndex(null);
-    setTraceLines([]);
-  };
-
-  const handleSelectStep = (stepIdx: number) => {
-    setSelectedStepIndex(stepIdx);
-    setSelectedLinkIndex(null);
-  };
-
-  const handleSelectLink = (linkIdx: number) => {
-    setSelectedLinkIndex(linkIdx);
-    setSelectedStepIndex(null);
-  };
-
-  const handleRunSimulation = () => {
-    stopSimulation();
-    setTraceLines([]);
-    let step = 0;
-    const total = activeProject.steps.length;
-
-    simTimerRef.current = window.setInterval(() => {
-      if (step < total) {
-        setRunningStepIndex(step);
-        const line = activeProject.trace[step];
-        if (line) {
-          setTraceLines((prev) => [...prev, line]);
-        }
-        step += 1;
-      } else {
-        stopSimulation();
-      }
-    }, 450);
-  };
+  const [activeProject, setActiveProject] = useState<PortfolioProject | null>(null);
 
   return (
     <div>
-      <header className="site-header">
-        <div className="brand">
-          <span className="pulse-dot" />
-          <span>{profile.handle}</span>
-        </div>
+      <header className="topbar">
+        <div className="topbar-inner">
+          <div className="brand">
+            <span className="dot" />
+            <span>{profile.handle}</span>
+          </div>
 
-        <nav className="top-nav">
-          <a href="#pipelines">Pipelines &amp; Proyectos</a>
-          <a href="#quien-soy">Quién soy</a>
-          <a href="#contacto">Contacto</a>
-        </nav>
+          <div className="topbar-actions">
+            <a href="#proyectos" className="text-link">
+              Proyectos
+            </a>
+            <a href="#quien-soy" className="text-link">
+              Quién soy
+            </a>
 
-        <div className="mode-switch">
-          <button
-            type="button"
-            className={`mode-btn ${audience === 'recruiter' ? 'active' : ''}`}
-            onClick={() => setAudience('recruiter')}
-          >
-            VISTA RECRUITER
-          </button>
-          <button
-            type="button"
-            className={`mode-btn ${audience === 'freelance' ? 'active' : ''}`}
-            onClick={() => setAudience('freelance')}
-          >
-            MODO FREELANCE
-          </button>
+            <div className="mode-switch">
+              <button
+                type="button"
+                className={`mode-btn ${audience === 'recruiter' ? 'active' : ''}`}
+                onClick={() => setAudience('recruiter')}
+              >
+                Recruiter
+              </button>
+              <button
+                type="button"
+                className={`mode-btn ${audience === 'freelance' ? 'active' : ''}`}
+                onClick={() => setAudience('freelance')}
+              >
+                Freelance
+              </button>
+            </div>
+          </div>
         </div>
       </header>
 
-      <section className="hero">
-        <div>
-          <div className="eyebrow">● {profile.role}</div>
-          <h1>
-            {profile.headlinePrefix}{' '}
-            <span className="serif">{profile.headlineAccent}</span>{' '}
-            {profile.headlineSuffix}
-          </h1>
-        </div>
-
-        <div className="hero-right">
-          <p className="hero-sub">{profile.heroSummary[audience]}</p>
-
-          <div className="hero-cta">
-            <a href="#pipelines" className="btn-primary">
-              Explorar Pipelines <ArrowDownRight size={16} />
-            </a>
-            <a href="#quien-soy" className="btn-ghost">
-              Quién soy &amp; Stack
-            </a>
+      <main className="container">
+        <section className="hero-clean">
+          <div>
+            <div className="eyebrow">● {profile.role}</div>
+            <h1>
+              {profile.headlinePrefix}{' '}
+              <span className="serif">{profile.headlineAccent}</span>{' '}
+              {profile.headlineSuffix}
+            </h1>
           </div>
 
-          <div className="hero-kpis">
-            {profile.kpis.map((kpi) => (
-              <div key={kpi.label}>
-                <div className="kpi-num">{kpi.value}</div>
-                <div className="kpi-txt">{kpi.label}</div>
-              </div>
+          <div className="hero-right">
+            <p className="hero-lead">{profile.heroSummary[audience]}</p>
+
+            <div className="hero-meta-row">
+              {profile.kpis.map((kpi) => (
+                <span key={kpi.label} className="meta-chip">
+                  <strong>{kpi.value}</strong> · {kpi.label}
+                </span>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="section-block" id="proyectos">
+          <div className="section-header">
+            <h2>Proyectos &amp; Arquitecturas</h2>
+            <span className="section-hint">
+              Haz clic en un caso para abrir su pipeline y terminal en vivo
+            </span>
+          </div>
+
+          <div className="cards-grid">
+            {projects.map((proj, idx) => (
+              <button
+                key={proj.id}
+                type="button"
+                className="proj-card"
+                onClick={() => setActiveProject(proj)}
+              >
+                <div>
+                  <div className="proj-card-top">
+                    <div>
+                      <span className="proj-domain">{proj.domain}</span>
+                      <span className="proj-badge">{proj.badge}</span>
+                    </div>
+                    <span className="proj-index">0{idx + 1}</span>
+                  </div>
+                  <h3>{proj.name}</h3>
+                  <p className="proj-summary">{proj.summary[audience]}</p>
+                </div>
+
+                <div className="proj-card-foot">
+                  <div className="mini-stack">
+                    {proj.stack.slice(0, 3).map((tech) => (
+                      <span key={tech} className="mini-pill">
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                  <span className="open-cta">
+                    Ver pipeline <ArrowRight size={14} />
+                  </span>
+                </div>
+              </button>
             ))}
           </div>
-        </div>
-      </section>
+        </section>
 
-      <div className="marquee">
-        <div className="marquee-track">
-          <span>PYTHON + AWS LAMBDA</span>
-          <span className="hi">✦</span>
-          <span>AMAZON EVENTBRIDGE + CLOUDFORMATION</span>
-          <span className="hi">✦</span>
-          <span>GITLAB CI/CD</span>
-          <span className="hi">✦</span>
-          <span>AI AGENTS &amp; AUTOMATION</span>
-          <span className="hi">✦</span>
-          <span>REACT / NEXT.JS / GO / POSTGRESQL</span>
-          <span className="hi">✦</span>
-          <span>PYTHON + AWS LAMBDA</span>
-          <span className="hi">✦</span>
-          <span>AMAZON EVENTBRIDGE + CLOUDFORMATION</span>
-          <span className="hi">✦</span>
-          <span>GITLAB CI/CD</span>
-          <span className="hi">✦</span>
-          <span>AI AGENTS &amp; AUTOMATION</span>
-          <span className="hi">✦</span>
-        </div>
-      </div>
+        <section className="section-block" id="quien-soy">
+          <div className="section-header">
+            <h2>Quién soy &amp; Qué hago</h2>
+            <span className="section-hint">{profile.location}</span>
+          </div>
 
-      <div className="proj-bar" id="pipelines">
-        <div className="mono" style={{ fontSize: '0.75rem', color: 'var(--muted)' }}>
-          1 PROYECTO = 1 PIPELINE · ELIGE UN CASO:
-        </div>
+          <div className="about-split">
+            <div className="bio-paragraphs">
+              {profile.bioParagraphs.map((paragraph, idx) => (
+                <p key={idx}>{paragraph}</p>
+              ))}
+            </div>
 
-        <div className="proj-tabs">
-          {projects.map((proj, idx) => (
-            <button
-              key={proj.id}
-              type="button"
-              className={`p-tab ${idx === projectIndex ? 'active' : ''}`}
-              onClick={() => handleSelectProject(idx)}
+            <div className="stack-box">
+              <div>
+                <div className="stack-label">Core diario en producción</div>
+                <div className="tag-cloud">
+                  {profile.primaryStack.map((item) => (
+                    <span key={item} className="tag-dark">
+                      {item}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                <div className="stack-label">Lenguajes &amp; Ecosistemas</div>
+                <div className="tag-cloud">
+                  {profile.secondaryStack.map((item) => (
+                    <span key={item} className="tag-light">
+                      {item}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="pillars-row">
+            {profile.pillars.map((pillar) => (
+              <article key={pillar.code} className="pillar-item">
+                <div className="pillar-code">{pillar.code}</div>
+                <h3>{pillar.title}</h3>
+                <p>{pillar.description}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <footer className="footer-clean">
+          <div>
+            <h2 style={{ fontSize: '1.6rem', letterSpacing: '-0.02em', marginBottom: 4 }}>
+              ¿Conversamos?
+            </h2>
+            <p className="mono" style={{ fontSize: '0.78rem', color: 'var(--muted)' }}>
+              {profile.availability}
+            </p>
+          </div>
+
+          <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+            <a
+              href={profile.links.linkedin}
+              target="_blank"
+              rel="noreferrer"
+              className="btn-dark"
             >
-              <span className="p-tab-dom">{proj.domain}</span>
-              <span className="p-tab-name">{proj.name}</span>
-            </button>
-          ))}
-        </div>
-      </div>
+              LinkedIn <ExternalLink size={14} />
+            </a>
+            <a
+              href={profile.links.github}
+              target="_blank"
+              rel="noreferrer"
+              className="btn-outline"
+            >
+              GitHub (@sebaactis) <ExternalLink size={13} />
+            </a>
+          </div>
+        </footer>
+      </main>
 
-      <section className="workspace">
-        <PipelineCanvas
-          project={activeProject}
-          selectedStepIndex={selectedStepIndex}
-          selectedLinkIndex={selectedLinkIndex}
-          runningStepIndex={runningStepIndex}
-          onSelectStep={handleSelectStep}
-          onSelectLink={handleSelectLink}
-          onRunSimulation={handleRunSimulation}
-        />
-
-        <InspectorPanel
+      {activeProject && (
+        <ProjectDetailModal
           project={activeProject}
           audience={audience}
-          selectedStepIndex={selectedStepIndex}
-          selectedLinkIndex={selectedLinkIndex}
-          traceLines={traceLines}
-          onResetToProject={() => {
-            setSelectedStepIndex(null);
-            setSelectedLinkIndex(null);
-          }}
+          onClose={() => setActiveProject(null)}
         />
-      </section>
-
-      <AboutSection profile={profile} />
-
-      <footer className="cta-band" id="contacto">
-        <div>
-          <h2>
-            ¿Construimos algo <span className="serif">confiable</span> juntos?
-          </h2>
-          <p className="mono" style={{ fontSize: '0.84rem', color: '#A1A1AA', marginTop: 8 }}>
-            {profile.availability}
-          </p>
-        </div>
-
-        <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
-          <a
-            href={profile.links.linkedin}
-            target="_blank"
-            rel="noreferrer"
-            className="btn-primary"
-            style={{ background: 'var(--acid)', color: 'var(--ink)' }}
-          >
-            LinkedIn <ExternalLink size={15} />
-          </a>
-          <a
-            href={profile.links.github}
-            target="_blank"
-            rel="noreferrer"
-            className="btn-ghost"
-            style={{ borderColor: '#fff', color: '#fff' }}
-          >
-            GitHub (@sebaactis) <ExternalLink size={14} />
-          </a>
-        </div>
-      </footer>
+      )}
     </div>
   );
 }
