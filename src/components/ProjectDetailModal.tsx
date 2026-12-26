@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ExternalLink, Lock, Play, RotateCcw, Terminal, Zap } from 'lucide-react';
-import type { AudienceMode, PortfolioProject } from '../types/portfolio';
+import type { PortfolioProject } from '../types/portfolio';
 
 interface ProjectDetailModalProps {
   project: PortfolioProject;
-  audience: AudienceMode;
+  initialStepIndex?: number | null;
+  initialLinkIndex?: number | null;
+  originPoint?: { x: number; y: number } | null;
   onClose: () => void;
 }
 
@@ -13,9 +15,15 @@ interface TermLine {
   text: string;
 }
 
-export function ProjectDetailModal({ project, audience, onClose }: ProjectDetailModalProps) {
-  const [selectedStep, setSelectedStep] = useState<number | null>(null);
-  const [selectedLink, setSelectedLink] = useState<number | null>(null);
+export function ProjectDetailModal({
+  project,
+  initialStepIndex = null,
+  initialLinkIndex = null,
+  originPoint = null,
+  onClose,
+}: ProjectDetailModalProps) {
+  const [selectedStep, setSelectedStep] = useState<number | null>(initialStepIndex);
+  const [selectedLink, setSelectedLink] = useState<number | null>(initialLinkIndex);
   const [runningStep, setRunningStep] = useState<number | null>(null);
   const [isSimulating, setIsSimulating] = useState(false);
   const [termLines, setTermLines] = useState<TermLine[]>([]);
@@ -30,6 +38,11 @@ export function ProjectDetailModal({ project, audience, onClose }: ProjectDetail
     setRunningStep(null);
     setIsSimulating(false);
   };
+
+  useEffect(() => {
+    setSelectedStep(initialStepIndex);
+    setSelectedLink(initialLinkIndex);
+  }, [project.id, initialStepIndex, initialLinkIndex]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -51,7 +64,6 @@ export function ProjectDetailModal({ project, audience, onClose }: ProjectDetail
     setTermLines([]);
     setIsSimulating(true);
 
-    // Flatten terminalStages into timed events
     const queue: { stepIndex: number; line: TermLine }[] = [];
     project.terminalStages.forEach((stage) => {
       queue.push({
@@ -83,7 +95,7 @@ export function ProjectDetailModal({ project, audience, onClose }: ProjectDetail
 
   let kicker = `RESUMEN · ${project.domain}`;
   let title = project.name;
-  let body = project.summary[audience];
+  let body = project.summary;
   let metaNote = project.impact;
 
   if (selectedStep !== null) {
@@ -102,8 +114,21 @@ export function ProjectDetailModal({ project, audience, onClose }: ProjectDetail
     metaNote = `Conecta "${fromStep.title}" con "${toStep.title}" en ${project.name}.`;
   }
 
+  const activeProgressStep = runningStep ?? selectedStep;
+  const isPipelineActive = isSimulating || selectedStep !== null;
+  const progressPercent =
+    activeProgressStep !== null && project.steps.length > 1
+      ? (activeProgressStep / (project.steps.length - 1)) * 100
+      : 0;
+
+  const overlayStyle = originPoint
+    ? ({
+        transformOrigin: `${originPoint.x}px ${originPoint.y}px`,
+      } as React.CSSProperties)
+    : undefined;
+
   return (
-    <div className="detail-overlay" role="dialog" aria-modal="true">
+    <div className="detail-overlay" role="dialog" aria-modal="true" style={overlayStyle}>
       <div className="detail-topbar">
         <div className="detail-topbar-inner">
           <button type="button" className="back-btn" onClick={onClose}>
@@ -120,7 +145,7 @@ export function ProjectDetailModal({ project, audience, onClose }: ProjectDetail
         <div className="detail-head">
           <span className="proj-badge">{project.badge}</span>
           <h1>{project.name}</h1>
-          <p className="detail-lead">{project.summary[audience]}</p>
+          <p className="detail-lead">{project.summary}</p>
 
           {project.confidentialNote && (
             <div className="conf-banner">
@@ -140,52 +165,88 @@ export function ProjectDetailModal({ project, audience, onClose }: ProjectDetail
             </button>
           </div>
 
-          <div className="calm-flow">
-            {project.steps.map((step, idx) => (
-              <div key={step.title} style={{ display: 'contents' }}>
-                <button
-                  type="button"
-                  className={`calm-node ${selectedStep === idx ? 'selected' : ''} ${
-                    runningStep === idx ? 'pulse-step' : ''
-                  }`}
-                  onClick={() => {
-                    setSelectedStep(idx);
-                    setSelectedLink(null);
+          <div className={`calm-flow ${isPipelineActive ? 'is-active' : ''}`}>
+            <div className="calm-track" aria-hidden="true">
+              <div
+                className="calm-track-fill"
+                style={{
+                  width: isPipelineActive ? `${progressPercent}%` : '0%',
+                }}
+              />
+              {isPipelineActive && (
+                <div
+                  className={`calm-packet ${isSimulating ? 'pulsing' : ''}`}
+                  style={{
+                    left: `${progressPercent}%`,
                   }}
-                >
-                  <div className="calm-node-num">PASO 0{idx + 1}</div>
-                  <div className="calm-node-title">{step.title}</div>
-                  <div className="calm-node-sub">{step.subtitle}</div>
-                </button>
+                />
+              )}
+            </div>
 
-                {idx < project.links.length && (
+            {project.steps.map((step, idx) => {
+              const isPassedSkill =
+                activeProgressStep !== null && idx < activeProgressStep;
+              return (
+                <div key={step.title} style={{ display: 'contents' }}>
                   <button
                     type="button"
-                    className={`calm-skill ${selectedLink === idx ? 'selected' : ''}`}
+                    className={`calm-node ${selectedStep === idx ? 'selected' : ''} ${
+                      runningStep === idx ? 'pulse-step' : ''
+                    }`}
                     onClick={() => {
-                      setSelectedLink(idx);
-                      setSelectedStep(null);
+                      stopSim();
+                      setSelectedStep(idx);
+                      setSelectedLink(null);
                     }}
                   >
-                    <Zap size={11} style={{ display: 'inline', verticalAlign: '-1px', marginRight: 4 }} />
-                    {project.links[idx].skill}
+                    <div className="calm-node-num">PASO 0{idx + 1}</div>
+                    <div className="calm-node-title">{step.title}</div>
+                    <div className="calm-node-sub">{step.subtitle}</div>
                   </button>
-                )}
-              </div>
-            ))}
+
+                  {idx < project.links.length && (
+                    <button
+                      type="button"
+                      className={`calm-skill ${selectedLink === idx ? 'selected' : ''} ${
+                        isPassedSkill ? 'lit-skill' : ''
+                      }`}
+                      onClick={() => {
+                        stopSim();
+                        setSelectedLink(idx);
+                        setSelectedStep(null);
+                      }}
+                    >
+                      <Zap
+                        size={11}
+                        style={{ display: 'inline', verticalAlign: '-1px', marginRight: 4 }}
+                      />
+                      {project.links[idx].skill}
+                    </button>
+                  )}
+                </div>
+              );
+            })}
           </div>
         </div>
 
         <div className="detail-bottom-grid">
           <div className="detail-explanation">
             <div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10 }}>
+              <div
+                style={{
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                  gap: 10,
+                }}
+              >
                 <div className="exp-kicker">{kicker}</div>
                 {(selectedStep !== null || selectedLink !== null) && (
                   <button
                     type="button"
                     className="mono"
                     onClick={() => {
+                      stopSim();
                       setSelectedStep(null);
                       setSelectedLink(null);
                     }}
@@ -209,7 +270,14 @@ export function ProjectDetailModal({ project, audience, onClose }: ProjectDetail
             </div>
 
             <div style={{ paddingTop: 14, borderTop: '1px solid var(--border)' }}>
-              <div className="mono" style={{ fontSize: '0.74rem', color: 'var(--ink)', marginBottom: project.repos.length ? 10 : 0 }}>
+              <div
+                className="mono"
+                style={{
+                  fontSize: '0.74rem',
+                  color: 'var(--ink)',
+                  marginBottom: project.repos.length ? 10 : 0,
+                }}
+              >
                 {metaNote}
               </div>
 
@@ -239,7 +307,15 @@ export function ProjectDetailModal({ project, audience, onClose }: ProjectDetail
                 <span />
                 <span />
               </div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 6, color: '#A1A1AA', fontSize: '0.7rem' }}>
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: 6,
+                  color: '#A1A1AA',
+                  fontSize: '0.7rem',
+                }}
+              >
                 <Terminal size={12} /> {project.id} — live session
               </div>
             </div>
@@ -247,7 +323,8 @@ export function ProjectDetailModal({ project, audience, onClose }: ProjectDetail
             <div className="term-body">
               {termLines.length === 0 ? (
                 <div style={{ color: '#A1A1AA' }}>
-                  $ Pulsa &quot;Simular build &amp; ejecución&quot; para ver en tiempo real cómo se construye y ejecuta este pipeline paso a paso.
+                  $ Pulsa &quot;Simular build &amp; ejecución&quot; para ver en tiempo real cómo se
+                  construye y ejecuta este pipeline paso a paso.
                   <span className="term-cursor" />
                 </div>
               ) : (

@@ -1,5 +1,3 @@
-export type AudienceMode = 'recruiter' | 'freelance';
-
 export interface ProfileKPI {
   value: string;
   label: string;
@@ -21,10 +19,7 @@ export interface PortfolioProfile {
   headlinePrefix: string;
   headlineAccent: string;
   headlineSuffix: string;
-  heroSummary: {
-    recruiter: string;
-    freelance: string;
-  };
+  heroSummary: string;
   bioParagraphs: string[];
   primaryStack: string[];
   secondaryStack: string[];
@@ -67,10 +62,7 @@ export interface PortfolioProject {
   badge: string;
   metric: string;
   confidentialNote?: string;
-  summary: {
-    recruiter: string;
-    freelance: string;
-  };
+  summary: string;
   impact: string;
   stack: string[];
   steps: PipelineStep[];

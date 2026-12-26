@@ -4,14 +4,11 @@
     "handle": "SEBASTIAN ACTIS // ARCHITECT",
     "role": "Full-Stack Developer · Cloud AWS, DevOps & AI Agents",
     "location": "Buenos Aires, Argentina",
-    "availability": "Disponible para Arquitectura / Senior Full-Stack & Proyectos Freelance",
+    "availability": "Disponible para posiciones Full-Stack / Arquitectura & proyectos seleccionados",
     "headlinePrefix": "Construyo sistemas",
     "headlineAccent": "confiables",
     "headlineSuffix": "de punta a punta.",
-    "heroSummary": {
-      "recruiter": "Desarrollador Full-Stack con foco en Cloud (AWS), DevOps y automatización con IA. Experiencia en sistemas críticos de procesamiento de pagos, infraestructura como código y operaciones productivas.",
-      "freelance": "Diseño y construyo aplicaciones web/mobile completas, infraestructura en AWS y agentes de IA para automatizar procesos operativos de principio a fin."
-    },
+    "heroSummary": "Desarrollador Full-Stack con foco en Cloud (AWS), DevOps y automatización con IA. Diseño y opero aplicaciones completas, pipelines CI/CD e infraestructuras resilientes sobre sistemas críticos de pagos y productos digitales.",
     "bioParagraphs": [
       "Desarrollador de software full stack con foco en cloud, DevOps y automatización con inteligencia artificial. Trabajo sobre sistemas críticos de procesamiento de pagos, donde combino desarrollo de aplicaciones de punta a punta (frontend y backend), infraestructura en AWS, CI/CD y soporte de operaciones productivas.",
       "En mi día a día construyo servicios y automatizaciones con Python y AWS Lambda, integro APIs y eventos con Amazon EventBridge, despliego infraestructura con CloudFormation, desarrollo pipelines en GitLab, armo backends for frontend y componentes de frontend, y creo agentes de IA para automatizar procesos.",
@@ -57,10 +54,7 @@
       "name": "Universo Powermix",
       "badge": "4 REPOS INTEGRADOS",
       "metric": "Mobile + Web + 2 Backends Go",
-      "summary": {
-        "recruiter": "Ecosistema completo en producción compuesto por app móvil en React Native/Expo, estación web en Next.js 15, API backend en Go y dispatcher de hardware/QR en Go con métricas Prometheus.",
-        "freelance": "Plataforma integral para operar puntos de venta/estaciones: los usuarios operan desde la app móvil, los administradores gestionan desde la web y el dispatcher en Go coordina eventos QR en tiempo real."
-      },
+      "summary": "Ecosistema completo en producción: app móvil en React Native/Expo para usuarios, estación web en Next.js 15 para gestión, API central en Go y dispatcher de hardware/QR en Go con métricas Prometheus.",
       "impact": "Arquitectura distribuida real: 4 repositorios coordinados (TypeScript + Go + PostgreSQL) con rate limiting, JWT y observabilidad Prometheus.",
       "stack": ["React Native / Expo", "Next.js 15", "Go (Chi + sqlx)", "PostgreSQL", "Prometheus", "Docker"],
       "steps": [
@@ -158,10 +152,7 @@
       "badge": "BLUEPRINT CONFIDENCIAL",
       "metric": "AWS · Python · EventBridge",
       "confidentialNote": "Caso arquitectónico basado en mi experiencia diaria sobre sistemas críticos de pagos. Se omite código y datos sensibles por confidencialidad.",
-      "summary": {
-        "recruiter": "Patrón de arquitectura productiva sobre sistemas críticos de pagos: eventos desacoplados en Amazon EventBridge procesados por Lambdas en Python y agentes de IA para automatizar operaciones.",
-        "freelance": "Cómo diseño automatizaciones empresariales confiables en AWS: eventos en tiempo real, lógica serverless en Python y agentes de IA con despliegue automatizado."
-      },
+      "summary": "Patrón de arquitectura productiva sobre sistemas críticos de pagos: eventos desacoplados en Amazon EventBridge procesados por Lambdas en Python y agentes de IA para automatizar operaciones complejas de punta a punta.",
       "impact": "Automatización de procesos operativos complejos con infraestructura reproducible (CloudFormation) y entrega continua en GitLab CI/CD.",
       "stack": ["Python", "AWS Lambda", "Amazon EventBridge", "CloudFormation", "GitLab CI/CD", "AI Agents", "BFF"],
       "steps": [
@@ -253,10 +244,7 @@
       "name": "Nico Actis Coaching",
       "badge": "PRODUCCIÓN ACTUAL",
       "metric": "React 18 · TS · Motion",
-      "summary": {
-        "recruiter": "Aplicación web de producto desarrollada con React 18, TypeScript, Tailwind CSS y Framer Motion, priorizando performance de carga, jerarquía visual y micro-interacciones fluidas.",
-        "freelance": "Sitio web de marca personal y captación diseñado para convertir visitantes en clientes con una experiencia visual cuidada y rápida."
-      },
+      "summary": "Aplicación web de producto y marca personal desarrollada con React 18, TypeScript, Tailwind CSS y Framer Motion, priorizando velocidad de carga, jerarquía editorial y conversión.",
       "impact": "Bundle liviano con Vite 6, componentes tipados reutilizables y coreografía de animaciones enfocada en conversión.",
       "stack": ["React 18", "TypeScript", "Vite 6", "Tailwind CSS", "Framer Motion", "Lucide"],
       "steps": [
@@ -350,10 +338,7 @@
       "name": "AI Engineer Tracker",
       "badge": "HERRAMIENTA LOCAL",
       "metric": "FastAPI · JSON · Node Tests",
-      "summary": {
-        "recruiter": "Herramienta local de seguimiento técnico con backend en Python/FastAPI, persistencia declarativa en roadmap.json, backup automático y tests unitarios en Node.",
-        "freelance": "Ejemplo de cómo construyo herramientas internas a medida para equipos: tablero interactivo, bitácora y sincronización en vivo con archivos locales."
-      },
+      "summary": "Herramienta de seguimiento técnico con backend en Python/FastAPI, persistencia declarativa en JSON, backup automático, sincronización en vivo con agentes de IA y tests unitarios.",
       "impact": "Diseñado para coexistir con agentes de IA (Claude/Pi): detecta ediciones externas en roadmap.json y recarga el estado sin pisar cambios.",
       "stack": ["Python", "FastAPI", "Uvicorn", "JSON Store", "Node Test Runner", "Markdown"],
       "steps": [
