@@ -1,32 +1,52 @@
-# React + TypeScript + Vite
+# Sebastian Actis — Portfolio Interactivo
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Portfolio personal construido con **React 19 + TypeScript + Vite 8**, con estética editorial y arquitectura **100% declarativa en JSON**.
 
-Currently, two official plugins are available:
+Cada proyecto se presenta como un **pipeline interactivo**: al abrirlo se muestran sus etapas, las **skills conectoras (`⚡`)** con el porqué de cada decisión técnica y una **simulación paso a paso en terminal** sincronizada con el flujo.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Características principales
 
-## React Compiler
+- **1 Proyecto = 1 Pipeline (`ProjectDetailModal.tsx`):** vista dedicada con apertura suave desde cada tarjeta, explicación por etapa o por skill conectora, y pulso de datos activo durante la simulación.
+- **Buscador rápido / Command Palette (`Ctrl + K` / `⌘K`):** búsqueda instantánea (`CommandPalette.tsx`) por proyecto, tecnología, etapa del pipeline o accesos directos.
+- **Scroll reveal editorial:** transiciones sutiles al hacer scroll con `IntersectionObserver` (respetando `prefers-reduced-motion`).
+- **Contenido desacoplado en JSON (`src/data/portfolio.json`):** el perfil, los pilares, los proyectos y los logs de simulación se actualizan sin tocar componentes.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Proyectos incluidos
 
-## Expanding the Oxlint configuration
+1. **Universo Powermix** — Ecosistema distribuido (`powermix-mobile-front`, `power-mix-station`, `powermix-back-mobile`, `powermix-dispatcher`).
+2. **Event-Driven AI Ops *(Blueprint Confidencial)*** — Patrón productivo en AWS (`EventBridge` → `AWS Lambda (Python)` → `AI Agent` → `BFF + CloudFormation / GitLab CI/CD`).
+3. **Nico Actis Coaching** — Aplicación web de producto (`React 18`, `TypeScript`, `Vite 6`, `Tailwind CSS`, `Framer Motion`).
+4. **AI Engineer Tracker** — Herramienta local en `FastAPI` + `JSON Store` + `node --test` con sincronización en vivo para agentes de IA.
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+## Estructura del proyecto
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```text
+src/
+├── components/
+│   ├── CommandPalette.tsx       # Buscador rápido (Ctrl+K / ⌘K)
+│   └── ProjectDetailModal.tsx   # Vista de pipeline + terminal en vivo
+├── data/
+│   └── portfolio.json           # Fuente única de datos (perfil + proyectos)
+├── types/
+│   └── portfolio.ts             # Tipos TypeScript del esquema JSON
+├── App.tsx                      # Portada, grid de proyectos y sección Quién soy
+├── index.css                    # Sistema visual editorial y animaciones
+└── main.tsx
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Cómo ejecutarlo localmente
+
+```bash
+npm install
+npm run dev
+```
+
+Otros scripts disponibles:
+
+- `npm run build` — Verifica tipos con `tsc -b` y genera el bundle de producción en `dist/`.
+- `npm run lint` — Ejecuta `oxlint`.
+- `npm run preview` — Previsualiza el build de producción localmente.
+
+## Cómo agregar o editar proyectos
+
+Edita únicamente `src/data/portfolio.json` agregando o modificando un objeto dentro de `"projects"` siguiendo el esquema tipado en `src/types/portfolio.ts` (`steps`, `links`, `terminalStages`, `stack`, `repos`).
